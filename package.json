@@ -46,7 +46,7 @@
     "browser-sync": "^3.0.4",
     "browserslist": "^4.29.5",
     "browserslist-to-esbuild": "^2.1.1",
-    "critical": "^8.0.0",
+    "critical": "^9.1.0",
     "cssnano": "^9.9.0",
     "esbuild": "^0.28.2",
     "gulp": "^5.0.1",
