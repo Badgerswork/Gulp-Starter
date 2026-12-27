@@ -78,9 +78,13 @@ you can offer them through `<picture>`. SVG, GIF and ICO pass through untouched.
 
 **Critical CSS** — production builds inline the CSS each page uses and move the
 full stylesheet to the end of the body, so it no longer blocks first paint. This
-runs on `build-prod` only. Run it on demand with `npx gulp criticalPath`. No
-browser is needed, unless a page is empty until its scripts run: for those,
-`npm i -D playwright && npx playwright install chromium`.
+runs on `build-prod` only. Run it on demand with `npx gulp criticalPath`. Print
+stylesheets and ones on another host are left alone, and a missing stylesheet
+fails the build.
+
+It matches CSS against the HTML as built, so it cannot handle a page that is
+empty until its scripts run. The build stops on one; add `data-critical-skip` to
+its stylesheet links to leave that page as it is.
 
 ## Requirements
 
