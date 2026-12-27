@@ -79,10 +79,12 @@ jobs:
           # Server files copied to the site root.
           test -f dist/robots.txt
 
-          # Critical CSS inlined above-the-fold rules and deferred the rest.
-          grep -q '<style>' dist/index.html \
+          # Critical CSS inlined the rules the page uses and deferred the rest.
+          grep -q '<style data-critical' dist/index.html \
             || { echo "critical CSS was not inlined"; exit 1; }
-          grep -q "onload=\"this.media='all'\"" dist/index.html \
+          head -c 1024 dist/index.html | grep -q '<meta charset' \
+            || { echo "inlined CSS pushed the charset out of range"; exit 1; }
+          grep -q '<link [^>]*rel="preload"' dist/index.html \
             || { echo "stylesheet was not deferred"; exit 1; }
 
           echo "Production output verified."

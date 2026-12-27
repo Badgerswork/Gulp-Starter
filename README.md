@@ -76,10 +76,11 @@ Targets come from the same `browserslist`, so there is one source of truth.
 **Images** — sharp writes an optimised original plus WebP and AVIF siblings, so
 you can offer them through `<picture>`. SVG, GIF and ICO pass through untouched.
 
-**Critical CSS** — production builds inline above-the-fold CSS into the document
-and defer the rest, with a `<noscript>` fallback. This runs on `build-prod`
-only: it boots a headless browser per page, which is too slow for a watch loop.
-Run it on demand with `npx gulp criticalPath`.
+**Critical CSS** — production builds inline the CSS each page uses and move the
+full stylesheet to the end of the body, so it no longer blocks first paint. This
+runs on `build-prod` only. Run it on demand with `npx gulp criticalPath`. No
+browser is needed, unless a page is empty until its scripts run: for those,
+`npm i -D playwright && npx playwright install chromium`.
 
 ## Requirements
 
