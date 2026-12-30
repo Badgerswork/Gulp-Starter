@@ -44,7 +44,7 @@
   "devDependencies": {
     "autoprefixer": "^10.6.2",
     "browser-sync": "^3.0.4",
-    "browserslist": "^4.29.5",
+    "browserslist": "^4.30.0",
     "browserslist-to-esbuild": "^2.1.1",
     "critical": "^9.1.0",
     "cssnano": "^9.9.0",
@@ -56,11 +56,11 @@
     "gulp-postcss": "^10.0.0",
     "gulp-sass": "^6.0.1",
     "postcss": "^8.5.32",
-    "prettier": "^3.9.10",
+    "prettier": "^3.10.3",
     "sass": "^1.107.1",
-    "sharp": "^0.35.5",
-    "stylelint": "^17.16.0",
-    "stylelint-config-standard-scss": "^17.0.0"
+    "sharp": "^0.35.6",
+    "stylelint": "^18.3.0",
+    "stylelint-config-standard-scss": "^18.0.0"
   },
   "browserslist": [
     "defaults",
