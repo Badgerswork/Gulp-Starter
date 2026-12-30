@@ -88,8 +88,8 @@ its stylesheet links to leave that page as it is.
 
 ## Requirements
 
-Node 22.11 or newer (`.nvmrc` pins 22). Node 22.13+ is required by the critical
-CSS step specifically.
+Node 22.22.2+, 24.15+ or 26+, which is what Stylelint 18 supports. `.nvmrc` pins
+22, so `nvm install` picks up a new enough release.
 
 ## Adopting this in an existing project
 
